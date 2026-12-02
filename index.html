@@ -234,14 +234,22 @@
   .feat p{font-size:15.5px;color:var(--text);line-height:1.62;max-width:660px;}
   @media(max-width:820px){.feat{padding:26px 22px;}}
 
-  /* PRO TIP */
-  .protip{margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:14px;
-    padding:24px 26px;border-left:3px solid var(--cloth-tx);}
-  .protip .pt-tag{display:inline-block;font-family:var(--mono);font-weight:600;font-size:10.5px;letter-spacing:0.08em;
-    text-transform:uppercase;padding:5px 11px;border-radius:9999px;background:var(--cloth-bg);color:var(--cloth-tx);}
-  .protip h4{font-family:var(--serif);font-weight:600;font-size:20px;color:var(--ink);margin:12px 0 7px;}
-  .protip p{font-size:15px;color:var(--text);line-height:1.6;}
-  .protip p b{color:var(--ink);font-weight:600;}
+  /* PHASES (tjana-pengar-ai-maklare) */
+  .phase{border-top:1px solid var(--border);padding-top:50px;margin-top:60px;}
+  .phase:first-of-type{border-top:0;padding-top:0;margin-top:0;}
+  .p-eyebrow{font-family:var(--mono);font-weight:600;font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ac-tx);}
+  .phase h2{margin-top:12px;}
+  .p-sub{color:var(--muted);font-size:16.5px;margin-top:10px;max-width:660px;}
+  .meta-line{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;}
+  .meta-line span{font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:0.04em;color:var(--ac-tx);
+    background:var(--ac-bg);border-radius:9999px;padding:6px 13px;}
+  .phase .step-n{background:var(--ac-bg);color:var(--ac-tx);}
+  .step h4{font-family:var(--serif);font-weight:600;font-size:20px;color:var(--ink);letter-spacing:-0.01em;margin-bottom:7px;line-height:1.25;}
+
+  /* RED NOTE */
+  .note.red{background:var(--red-bg);border-color:rgba(159,47,45,0.16);}
+  .note.red .lb{color:var(--red-tx);}
+  .note.red b{color:var(--red-tx);}
 
   /* JetBrains Mono slar ihop "--" till ett langt streck. Stang av ligaturer sa att --version syns som tva bindestreck. */
   .prompt pre{font-variant-ligatures:none;}
@@ -565,12 +573,143 @@ Talk to me in Swedish.</pre>
       </div>
 
     </div>
+  </section>
 
-    <div class="protip reveal">
-      <span class="pt-tag">Extra</span>
-      <h4>Låt Claude göra om filerna själv</h4>
-      <p>Microsoft har också en MCP-server i samma repo, <b>markitdown-mcp</b>: en koppling som låter Claude använda MarkItDown själv, utan terminalen. Den är fortfarande en tidig version (0.0.1a8), och för Claude-appen rekommenderar Microsoft att den körs i Docker. Det kräver mer teknik än resten av guiden. Vill du testa: följ avsnittet Accessing from Claude Desktop i <a href="https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600">MCP-serverns instruktioner</a>.</p>
+  <!-- MCP -->
+  <section class="wrap narrow" style="padding-top:36px;margin:0 auto;">
+    <div class="sec-head reveal">
+      <h2>Extra: låt Claude göra om filerna själv</h2>
+      <div class="sec-sub">För dig som vill gå längre. Microsoft har en MCP-server i samma repo, markitdown-mcp.</div>
     </div>
+    <p class="reveal" style="font-size:16px;line-height:1.65;margin-top:14px">MCP är ett sätt att ge Claude nya verktyg. Med servern får Claude ett verktyg som heter <b>convert_to_markdown</b>. När du ger Claude sökvägen till en fil eller en länk gör Claude om filen till Markdown själv, och läser sedan bara texten.</p>
+    <div class="note reveal"><span class="lb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1h6c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><span>En fil som du drar in i chatten läses fortfarande på vanligt sätt, som text och bild. Verktyget används bara när du ger Claude <b>sökvägen eller länken</b>.</span></div>
+    <div class="note blue reveal"><span class="lb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span>Servern är en tidig version (0.0.1a8). Den har ingen inloggning och kan läsa alla filer som ditt konto kan läsa. Microsoft skriver att den är gjord för <b>din egen dator</b>, så kör den bara där.</span></div>
+
+    <div class="phase reveal" style="--ac-bg:var(--green-bg);--ac-tx:var(--green-tx)">
+      <div class="p-eyebrow">Väg 1 · Enklast</div>
+      <h2>I Claude Code</h2>
+      <div class="p-sub">Tre kommandon i terminalen, med paketet som går att ladda ner i dag.</div>
+      <div class="meta-line"><span>Claude Code</span><span>Mac och Windows</span></div>
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-n">1</div>
+          <div>
+            <h4>Installera servern</h4>
+            <p>Microsofts kommando är pip install markitdown-mcp. Kör det genom samma Python som i steg 4, så får servern samma MarkItDown.</p>
+            <div class="prompt">
+              <div class="prompt-bar"><span class="lbl">Kommando · Mac</span><button class="prompt-copy" type="button">Kopiera</button></div>
+              <pre>python3 -m pip install <span style="white-space:nowrap">markitdown-mcp</span></pre>
+            </div>
+            <div class="prompt">
+              <div class="prompt-bar"><span class="lbl">Kommando · Windows</span><button class="prompt-copy" type="button">Kopiera</button></div>
+              <pre>python -m pip install <span style="white-space:nowrap">markitdown-mcp</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-n">2</div>
+          <div>
+            <h4>Koppla den till Claude Code</h4>
+            <p>Det här är Claude Codes eget kommando för att lägga till en server på datorn. Sista ordet, markitdown-mcp, startar servern enligt Microsoft. Delen scope user gör att servern finns i alla dina mappar.</p>
+            <div class="prompt">
+              <div class="prompt-bar"><span class="lbl">Kommando · Mac och Windows</span><button class="prompt-copy" type="button">Kopiera</button></div>
+              <pre>claude mcp add <span style="white-space:nowrap">--transport stdio</span> <span style="white-space:nowrap">--scope user</span> markitdown <span style="white-space:nowrap">-- markitdown-mcp</span></pre>
+            </div>
+            <p style="margin-top:14px">Kolla sedan att markitdown står med i listan:</p>
+            <div class="prompt">
+              <div class="prompt-bar"><span class="lbl">Kommando · Mac och Windows</span><button class="prompt-copy" type="button">Kopiera</button></div>
+              <pre>claude mcp list</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-n">3</div>
+          <div>
+            <h4>Ge Claude filen</h4>
+            <p>Starta Claude Code och be den göra om filen med markitdown. Skriv hela sökvägen till filen, eller klistra in en länk. Claude kör då verktyget och läser texten, i stället för att få sidorna som bilder.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="phase reveal" style="--ac-bg:var(--blue-bg);--ac-tx:var(--blue-tx)">
+      <div class="p-eyebrow">Väg 2 · Kräver Docker</div>
+      <h2>I Claude-appen</h2>
+      <div class="p-sub">För Claude-appen rekommenderar Microsoft att servern körs i Docker, ett program som kör den i en egen avskild låda på datorn.</div>
+      <div class="meta-line"><span>Claude-appen</span><span>Docker Desktop</span><span>git</span></div>
+      <div class="note red"><span class="lb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><span>Just nu kräver koden i Microsofts repo MarkItDown 0.1.10, som inte är släppt än (senaste på PyPI är 0.1.9). Då stoppar bygget i steg 1 med ett fel. <b>Vänta med den här vägen tills 0.1.10 är släppt</b>, eller använd Väg 1.</span></div>
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-n">1</div>
+          <div>
+            <h4>Bygg servern</h4>
+            <p>Du behöver Docker Desktop och git. Hämta Microsofts repo och bygg servern i mappen packages/markitdown-mcp. Det sista kommandot är Microsofts eget.</p>
+            <div class="prompt">
+              <div class="prompt-bar"><span class="lbl">Kommando · Mac och Windows</span><button class="prompt-copy" type="button">Kopiera</button></div>
+              <pre>git clone <span style="white-space:nowrap">https://github.com/microsoft/markitdown.git</span>
+cd <span style="white-space:nowrap">markitdown/packages/markitdown-mcp</span>
+docker build -t <span style="white-space:nowrap">markitdown-mcp:latest</span> .</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-n">2</div>
+          <div>
+            <h4>Öppna inställningsfilen</h4>
+            <p>Klicka på menyn Claude i datorns menyrad, inte inne i chattfönstret, och välj Settings. Gå till Developer och tryck på Edit Config.</p>
+            <div class="crumbs">
+              <span class="cb">Claude</span><span class="sep">→</span>
+              <span class="cb">Settings</span><span class="sep">→</span>
+              <span class="cb">Developer</span><span class="sep">→</span>
+              <span class="cb">Edit Config</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-n">3</div>
+          <div>
+            <h4>Klistra in Microsofts inställning</h4>
+            <p>Det här är inställningen ur Microsofts instruktioner. Byt <b>/home/user/data</b> mot hela sökvägen till mappen med dina filer. Finns det redan andra servrar i filen: lägg bara till blocket markitdown inuti mcpServers.</p>
+            <div class="prompt">
+              <div class="prompt-bar"><span class="lbl">Inställning · claude_desktop_config.json</span><button class="prompt-copy" type="button">Kopiera</button></div>
+              <pre>{
+  "mcpServers": {
+    "markitdown": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-v",
+        "/home/user/data:/workdir",
+        "markitdown-mcp:latest"
+      ]
+    }
+  }
+}</pre>
+            </div>
+            <p style="margin-top:14px">Spara filen, stäng Claude-appen helt och starta den igen.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-n">4</div>
+          <div>
+            <h4>Ge Claude filen</h4>
+            <p>Filerna i mappen syns för servern under /workdir. Ligger rapport.pdf i mappen, be Claude göra om /workdir/rapport.pdf med markitdown.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <p class="reveal" style="font-size:16px;line-height:1.65;margin-top:30px">Allt i det här avsnittet kommer från <a href="https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600">MCP-serverns instruktioner hos Microsoft</a> och <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600">Claude Codes dokumentation om MCP</a>.</p>
   </section>
 
   <!-- AVSLUT -->
